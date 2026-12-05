@@ -288,6 +288,13 @@ require('lazy').setup({
 
       -- [[ Configure Telescope ]]
       -- See `:help telescope` and `:help telescope.setup()`
+      -- <CR> in file-history pickers opens a diff instead of `git checkout <sha> -- <file>`
+      local actions = require 'telescope.actions'
+      local git_history_mappings = {
+        i = { ['<CR>'] = actions.select_vertical },
+        n = { ['<CR>'] = actions.select_vertical },
+      }
+
       require('telescope').setup {
         -- You can put your default mappings / updates / etc. in here
         --  All the info you're looking for is in `:help telescope.setup()`
@@ -338,6 +345,8 @@ require('lazy').setup({
               height = 0.45,
             },
           },
+          git_bcommits = { mappings = git_history_mappings },
+          git_bcommits_range = { mappings = git_history_mappings },
         },
         extensions = {
           fzf = {
@@ -367,6 +376,8 @@ require('lazy').setup({
       vim.keymap.set('n', '<leader>s.', builtin.oldfiles, { desc = '[S]earch Recent Files ("." for repeat)' })
       vim.keymap.set('n', '<leader>sc', builtin.commands, { desc = '[S]earch [C]ommands' })
       vim.keymap.set('n', '<leader><leader>', builtin.buffers, { desc = '[ ] Find existing buffers' })
+      vim.keymap.set('n', '<leader>gc', builtin.git_bcommits, { desc = '[G]it buffer [C]ommits' })
+      vim.keymap.set('v', '<leader>gc', builtin.git_bcommits_range, { desc = '[G]it [C]ommits for selection' })
 
       -- This runs on LSP attach per buffer (see main LSP attach function in 'neovim/nvim-lspconfig' config for more info,
       -- it is better explained there). This allows easily switching between pickers if you prefer using something else!
