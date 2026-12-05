@@ -562,8 +562,8 @@ require('lazy').setup({
           root_dir = function(_, on_dir) on_dir(ruby_lsp_root) end,
           reuse_client = function(client, config) return client.config.root_dir == config.root_dir end,
           init_options = {
-            formatter = 'rubocop',
-            linters = { 'rubocop' },
+            formatter = 'rubocop_internal',
+            linters = { 'rubocop_internal' },
             addonSettings = {
               ['Ruby LSP Rails'] = {
                 enablePendingMigrationsPrompt = false,
