@@ -690,42 +690,41 @@ require('lazy').setup({
   },
 
   {
-    'catppuccin/nvim',
-    name = 'catppuccin',
-    priority = 1000,
-    opts = {},
-  },
-
-  { 'EdenEast/nightfox.nvim' },
-
-  {
-    'folke/tokyonight.nvim',
+    'rose-pine/neovim',
+    name = 'rose-pine',
     lazy = false,
     priority = 1000,
     opts = {},
   },
 
   {
-    'rose-pine/neovim',
-    name = 'rose-pine',
+    'miikanissi/modus-themes.nvim',
+    lazy = false,
     priority = 1000,
     config = function()
-      require('rose-pine').setup {
-        variant = 'dawn', -- 'main' (dark), 'moon' (dark), 'dawn' (light)
+      require('modus-themes').setup {
+        style = 'auto', -- picks operandi/vivendi from vim.o.background
+        variants = { modus_operandi = 'default', modus_vivendi = 'default' },
         styles = {
-          italic = false,
+          comments = { italic = true },
+          keywords = { italic = true },
         },
       }
-      vim.cmd.colorscheme 'dayfox'
     end,
   },
 
   {
     'f-person/auto-dark-mode.nvim',
     opts = {
-      update_interval = 10000,
-      set_dark_mode = function() vim.cmd 'colorscheme catppuccin-macchiato' end,
-      set_light_mode = function() vim.cmd 'colorscheme catppuccin-latte' end,
+      update_interval = 15000,
+      set_dark_mode = function()
+        vim.o.background = 'dark'
+        vim.cmd 'colorscheme rose-pine-moon'
+      end,
+      set_light_mode = function()
+        vim.o.background = 'light'
+        vim.cmd 'colorscheme rose-pine-dawn'
+      end,
     },
   },
 
